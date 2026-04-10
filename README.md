@@ -16,5 +16,10 @@ Proyecto final para el curso de Python en Django. Consiste en una plataforma de 
 * CKEditor (Textos enriquecidos)
 * HTML5 / CSS3 integrado
 
+## Demostración del Proyecto
+El siguiente video detalla el funcionamiento completo del sistema y sus funcionalidades:
+
+**[Ver Video de Presentación en YouTube](https://youtu.be/SymAqys-Kg0?si=EeluWXZz_DwBGDgG)**
+
 ##  Autor
 Desarrollado por Teo Caballero.
