@@ -1,0 +1,14 @@
+{% extends 'vehiculos/base.html' %}
+
+{% block contenido %}
+    <h1 style="color: red;">⚠️ Alerta de Desguace</h1>
+    
+    <p>¿Estás completamente seguro de que querés borrar el registro del <strong>{{ object.marca }} {{ object.modelo }}</strong>?</p>
+    <p>Esta acción no se puede deshacer.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" style="background-color: red; color: white; padding: 10px; border: none; font-weight: bold; cursor: pointer;">Sí, borrar prototipo</button>
+        <a href="{% url 'lista_prototipos' %}" style="margin-left: 15px;">No, cancelar</a>
+    </form>
+{% endblock %}

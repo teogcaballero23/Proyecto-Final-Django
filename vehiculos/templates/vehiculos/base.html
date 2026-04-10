@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>I+D Prototipos Automotrices</title>
+</head>
+<body style="font-family: Arial, sans-serif; margin: 20px;">
+
+    <nav style="background-color: #333; padding: 15px; border-radius: 5px; display: flex; justify-content: space-between;">
+        <div>
+            <a href="/" style="color: white; margin-right: 15px; text-decoration: none;">🏠 Inicio</a>
+            <a href="/pages/" style="color: white; margin-right: 15px; text-decoration: none;">🏎️ Showroom de Prototipos</a>
+            <a href="/about/" style="color: white; text-decoration: none;">👨‍🔧 Acerca de Mí</a>
+        </div>
+        <div>
+            {% if user.is_authenticated %}
+                <a href="{% url 'bandeja_entrada' %}" style="color: #ffc107; margin-right: 15px; font-weight: bold; text-decoration: none;">✉️ Mensajes</a>
+                <a href="{% url 'perfil' %}" style="color: #4CAF50; margin-right: 15px; font-weight: bold; text-decoration: none;">👤 Mi Perfil ({{ user.username }})</a>
+                <form action="{% url 'logout' %}" method="POST" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" style="background: none; border: none; color: #ff6b6b; cursor: pointer; font-size: 16px; padding: 0; text-decoration: none;">🚪 Cerrar Sesión</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}" style="color: #4CAF50; text-decoration: none;">🔑 Iniciar Sesión</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <hr style="margin-top: 20px;">
+
+    {% block contenido %}
+    
+    {% endblock %}
+
+</body>
+</html>

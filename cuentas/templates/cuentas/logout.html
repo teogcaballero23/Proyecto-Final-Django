@@ -1,0 +1,6 @@
+{% extends 'vehiculos/base.html' %}
+{% block contenido %}
+    <h1>¡Turno terminado!</h1>
+    <p>Cerraste sesión exitosamente. Nos vemos la próxima.</p>
+    <a href="{% url 'login' %}">Volver a ingresar</a>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'vehiculos/base.html' %}
+
+{% block contenido %}
+    
+    <h1>Nuestro Showroom de Prototipos</h1>
+
+    <div style="background-color: #f4f4f4; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+        <form method="GET" action="{% url 'lista_prototipos' %}" style="display: flex; gap: 10px;">
+            <input type="text" name="q" placeholder="Buscar proyecto o palabra clave..." value="{{ request.GET.q }}" style="flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+            <button type="submit" style="background-color: #17a2b8; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold;">🔍 Buscar</button>
+            <a href="{% url 'lista_prototipos' %}" style="background-color: #6c757d; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; font-weight: bold;">Limpiar</a>
+        </form>
+    </div>
+
+    {% if user.is_authenticated %}
+        <a href="{% url 'crear_prototipo' %}" style="display: inline-block; background-color: #28a745; color: white; padding: 10px; text-decoration: none; margin-bottom: 20px; font-weight: bold;">➕ Ingresar Nuevo Prototipo</a>
+    {% endif %}
+
+    {% for auto in prototipos %}
+        <div style="border: 1px solid #ccc; padding: 15px; margin-bottom: 10px; border-radius: 5px;">
+            
+            <h2 style="margin-bottom: 5px;">{{auto.titulo}}</h2>
+            
+            <p style="color: #666; font-size: 14px; margin-top: 0;">👨‍💻 Usuario a cargo: <strong>{{ auto.creador.username|default:"Sistema Central" }}</strong></p>
+            
+            <p><i>Subido el: {{ auto.fecha_creacion }}</i></p>
+            <a href="{% url 'detalle_prototipo' auto.pk %}" style="display: inline-block; background-color: #0056b3; color: white; padding: 8px 12px; text-decoration: none; border-radius: 4px; font-weight: bold;">
+                🔍 Leer más sobre este diseño
+            </a>
+        </div>
+    {% empty %}
+        <p>No hay páginas aún.</p>
+    {% endfor %}
+
+{% endblock %}

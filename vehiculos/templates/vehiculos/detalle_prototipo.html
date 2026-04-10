@@ -1,0 +1,32 @@
+{% extends 'vehiculos/base.html' %}
+
+{% block contenido %}
+    
+    <h1>Ficha Técnica: {{ auto.marca }} {{ auto.modelo }}</h1>
+    <p><strong>Fecha de ingreso:</strong> {{ auto.fecha_creacion }}</p>
+    
+    {% if auto.imagen %}
+        <div style="margin: 20px 0;">
+            <img src="{{ auto.imagen.url }}" alt="Prototipo {{ auto.modelo }}" style="max-width: 600px; border-radius: 8px; box-shadow: 0px 4px 8px rgba(0,0,0,0.2);">
+        </div>
+    {% endif %}
+
+    <hr style="margin: 20px 0;">
+    
+    <div style="background-color: #f9f9f9; padding: 20px; border-radius: 5px;">
+        {{ auto.descripcion|safe }}
+    </div>
+    
+    <br><br>
+    
+    {% if user.is_authenticated %}
+        <a href="{% url 'editar_prototipo' auto.pk %}" style="background-color: #ffc107; padding: 8px; text-decoration: none; color: black; font-weight: bold;">✏️ Editar</a>
+        <a href="{% url 'borrar_prototipo' auto.pk %}" style="background-color: #dc3545; padding: 8px; text-decoration: none; color: white; font-weight: bold; margin-left: 10px;">🗑️ Borrar</a>
+        <br><br><br>
+    {% endif %}
+
+    <a href="{% url 'lista_prototipos' %}" style="text-decoration: none; font-weight: bold; color: #333;">
+        ⬅️ Volver al Showroom
+    </a>
+
+{% endblock %}

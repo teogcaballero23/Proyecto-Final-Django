@@ -1,0 +1,24 @@
+{% extends 'vehiculos/base.html' %}
+{% load static %}
+{% block contenido %}
+    <div style="text-align: center; max-width: 900px; margin: 0 auto; padding: 20px;">
+        
+        <h1 style="color: #2c3e50; font-size: 2.5em; margin-bottom: 10px;">Bienvenido al Taller Central de I+D</h1>
+        
+        <p style="font-size: 18px; color: #555; line-height: 1.6; margin-bottom: 30px;">
+            Esta plataforma es el sistema integral de gestión para nuestros proyectos de Ingeniería Automotriz. 
+            El objetivo principal es centralizar, documentar y organizar el avance de cada prototipo y pieza en su fase de diseño, investigación y desarrollo.
+        </p>
+        
+        <div style="margin: 30px 0;">
+            <img src="{% static 'vehiculos/Auto presentacion.jpg' %}" 
+                 alt="Diseño y Desarrollo Automotriz" 
+                 style="width: 100%; max-height: 500px; object-fit: cover; border-radius: 10px; box-shadow: 0px 8px 16px rgba(0,0,0,0.3);">
+        </div>
+        
+        <p style="font-size: 18px; color: #555; line-height: 1.6;">
+            Explorá el <a href="{% url 'lista_prototipos' %}" style="color: #007bff; text-decoration: none; font-weight: bold;">Showroom</a> para ver los diseños actuales, o utilizá la red de mensajería para coordinar con el resto del equipo técnico.
+        </p>
+        
+    </div>
+{% endblock %}

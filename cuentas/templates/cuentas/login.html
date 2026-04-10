@@ -1,0 +1,10 @@
+{% extends 'vehiculos/base.html' %}
+{% block contenido %}
+    <h1>Ingreso al Taller</h1>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" style="background-color: #007bff; color: white; padding: 10px;">Iniciar Sesión</button>
+    </form>
+    <p>¿No tenés cuenta? <a href="{% url 'registro' %}">Registrate acá</a></p>
+{% endblock %}

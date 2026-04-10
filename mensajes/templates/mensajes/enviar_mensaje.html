@@ -1,0 +1,14 @@
+{% extends 'vehiculos/base.html' %}
+{% block contenido %}
+    <h1>Redactar Mensaje</h1>
+    
+    <div style="background-color: #f4f4f4; padding: 20px; border-radius: 5px;">
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" style="background-color: #28a745; color: white; padding: 10px; border: none; font-weight: bold; cursor: pointer;">Enviar Mensaje</button>
+        </form>
+    </div>
+    <br>
+    <a href="{% url 'bandeja_entrada' %}">Cancelar y volver a la bandeja</a>
+{% endblock %}
